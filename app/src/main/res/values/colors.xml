@@ -1,0 +1,9 @@
+<resources>
+    <color name="green">#0B532C</color>
+    <color name="dark">#07381D</color>
+    <color name="gold">#E6B800</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="surface">#E8F5E9</color>
+    <color name="divider">#C8E6C9</color>
+    <color name="muted">#3E5C49</color>
+</resources>

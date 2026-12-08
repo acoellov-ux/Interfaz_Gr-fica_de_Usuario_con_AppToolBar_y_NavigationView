@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Portal Informativo UTEQ</string>
+    <string name="brand">Universidad Técnica Estatal de Quevedo</string>
+    <string name="news">Noticias</string>
+    <string name="videos">Videos</string>
+    <string name="magazines">Revistas</string>
+    <string name="read_news">Abrir noticia</string>
+    <string name="watch_video">Reproducir video</string>
+    <string name="read_pdf">Abrir revista PDF</string>
+    <string name="issue_date">Año %1$s | Mes %2$d</string>
+    <string name="retry">Volver a intentar</string>
+    <string name="loading">Obteniendo información…</string>
+    <string name="offline">No hay conexión a Internet. Verifica tu red e inténtalo de nuevo.</string>
+    <string name="load_error">Ocurrió un error al cargar los datos.</string>
+    <string name="config_missing">Aún no se han configurado las credenciales de Supabase.</string>
+    <string name="empty">No se encontraron registros para mostrar.</string>
+    <string name="invalid_link">La dirección web no es válida.</string>
+    <string name="no_link_app">No se encontró una aplicación para abrir este enlace.</string>
+</resources>
