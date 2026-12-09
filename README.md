@@ -1,38 +1,40 @@
-# 📱 Portal Informativo UTEQ — Aplicación Móvil Android
+# Implementación de NavigationView en una Aplicación Móvil Android
 
-![Android](https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
-![Supabase](https://img.shields.io/badge/Backend-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+Aplicación móvil nativa desarrollada en Android Studio utilizando Kotlin, diseñada para implementar un menú de navegación lateral mediante `DrawerLayout`, `NavigationView` y `Toolbar`, permitiendo cambiar entre distintas secciones mediante `Fragment` sin reiniciar la `Activity`.
 
-Aplicación móvil nativa desarrollada en **Android Studio** con **Kotlin**, creada para consultar y visualizar en tiempo real las publicaciones institucionales de la **Universidad Técnica Estatal de Quevedo (UTEQ)** mediante el consumo de servicios web de **Supabase**.
+## Características y Arquitectura
 
----
+- **Contenedor principal (`DrawerLayout`):** Integra el menú lateral desplegable con el contenido principal de la aplicación.
+- **Menú lateral (`NavigationView`):** Configurado con al menos cuatro opciones de navegación definidas en un recurso XML (`res/menu/`) y un encabezado personalizado (`XML`) con información visual e identificación de la app.
+- **Barra superior (`Toolbar`):** Muestra el título correspondiente a la sección (`Fragment`) activa y permite abrir el menú lateral.
+- **Navegación dinámica con `Fragment`:** Gestiona la selección de opciones mediante `setNavigationItemSelectedListener` y reemplaza el contenido principal usando `FragmentManager` y `FragmentTransaction`.
+- **Comportamiento del menú:** Cierra automáticamente el `DrawerLayout` tras seleccionar una opción y mantiene resaltado el ítem activo.
 
-## ✨ Módulos y Funcionalidades
+## Estructura Principal del Proyecto
 
-La aplicación implementa componentes `ListView` con adaptadores personalizados (`BaseAdapter`), carga asíncrona de imágenes mediante **Glide** y apertura de enlaces externos con `Intent`:
+- `res/layout/`: Layout principal con `DrawerLayout`, `Toolbar`, `NavigationView` y contenedor de fragmentos, encabezado del menú y layouts de cada `Fragment`.
+- `res/menu/`: Archivo XML con las opciones del menú lateral.
+- `Fragment` (mínimo 4): Cada fragmento cuenta con su propio diseño y contenido independiente.
+- `MainActivity`: Configura `Toolbar`, `DrawerLayout` y `NavigationView`, maneja los eventos del menú y ejecuta las transacciones de `Fragment`.
 
-| Módulo | Tabla en Supabase | Contenido Visualizado | Acción al Seleccionar |
-| :--- | :--- | :--- | :--- |
-| 📰 **Noticias Institucionales** | `noticias` | Últimas 10 noticias ordenadas por fecha, categoría, titular e imagen de portada. | Abre la noticia completa en el navegador web. |
-| 🎬 **Resúmenes Semanales** | `videos_youtube` | Últimos 10 videos semanales con miniatura, título y fecha de emisión. | Reproduce el video directamente en YouTube o navegador. |
-| 📖 **Revistas Mensuales** | `revistas` | Últimas 10 ediciones con portada lateral, año y mes de publicación. | Abre la edición completa en formato PDF. |
+## Capturas de Pantalla
 
----
+> Reemplaza o sube tus imágenes al repositorio (por ejemplo, en una carpeta `screenshots/`) y ajusta las rutas si usas otro nombre.
 
-## 🛠️ Stack Tecnológico
+### Menú Lateral Desplegado
+![Menú lateral desplegado](screenshots/menu_lateral.png)
 
-* **Lenguaje de Programación:** Kotlin
-* **Entorno de Desarrollo:** Android Studio
-* **Base de Datos y API:** Supabase (PostgreSQL + políticas RLS de lectura pública)
-* **SDK y Cliente HTTP:** Supabase Kotlin SDK (`postgrest-kt`) + `Ktor`
-* **Gestión de Imágenes:** Glide
-* **Navegación Externa:** Android `Intent` (`Intent.ACTION_VIEW`)
+### Secciones (Fragments)
+| Sección 1 | Sección 2 |
+| :---: | :---: |
+| ![Sección 1](screenshots/fragment_1.png) | ![Sección 2](screenshots/fragment_2.png) |
 
----
+| Sección 3 | Sección 4 |
+| :---: | :---: |
+| ![Sección 3](screenshots/fragment_3.png) | ![Sección 4](screenshots/fragment_4.png) |
 
-## 🚀 Instalación y Ejecución en el Laboratorio
+## Ejecución y Pruebas
 
-1. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/acoellov-ux/App_UTEQ_SupaBase.git](https://github.com/acoellov-ux/App_UTEQ_SupaBase.git)
+1. Abrir el proyecto en **Android Studio**.
+2. Sincronizar Gradle y ejecutar la aplicación en un **emulador** o **dispositivo físico Android**.
+3. Verificar que al pulsar cada opción del menú lateral se cargue el `Fragment` correspondiente, se actualice el título de la `Toolbar` y se cierre el cajón de navegación.
