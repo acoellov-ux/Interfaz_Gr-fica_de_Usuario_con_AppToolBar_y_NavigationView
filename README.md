@@ -1,40 +1,32 @@
-# Implementación de NavigationView en una Aplicación Móvil Android
+# 📱 Implementación de NavigationView en una Aplicación Móvil Android
 
-Aplicación móvil nativa desarrollada en Android Studio utilizando Kotlin, diseñada para implementar un menú de navegación lateral mediante `DrawerLayout`, `NavigationView` y `Toolbar`, permitiendo cambiar entre distintas secciones mediante `Fragment` sin reiniciar la `Activity`.
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![UI](https://img.shields.io/badge/UI-Material%20Design%20%7C%20Fragments-1976D2?style=for-the-badge)
 
-## Características y Arquitectura
+Aplicación móvil nativa desarrollada en **Android Studio** con **Kotlin**, orientada a implementar un menú de navegación lateral mediante `DrawerLayout`, `NavigationView` y `Toolbar` para desplazarse entre distintas secciones usando `Fragment` sin necesidad de reiniciar la `Activity`[cite: 2].
 
-- **Contenedor principal (`DrawerLayout`):** Integra el menú lateral desplegable con el contenido principal de la aplicación.
-- **Menú lateral (`NavigationView`):** Configurado con al menos cuatro opciones de navegación definidas en un recurso XML (`res/menu/`) y un encabezado personalizado (`XML`) con información visual e identificación de la app.
-- **Barra superior (`Toolbar`):** Muestra el título correspondiente a la sección (`Fragment`) activa y permite abrir el menú lateral.
-- **Navegación dinámica con `Fragment`:** Gestiona la selección de opciones mediante `setNavigationItemSelectedListener` y reemplaza el contenido principal usando `FragmentManager` y `FragmentTransaction`.
-- **Comportamiento del menú:** Cierra automáticamente el `DrawerLayout` tras seleccionar una opción y mantiene resaltado el ítem activo.
+## ✨ Módulos y Funcionalidades
 
-## Estructura Principal del Proyecto
+La interfaz organiza la navegación lateral y el cambio dinámico de vistas mediante componentes nativos de Android y transacciones de fragmentos[cite: 2]:
 
-- `res/layout/`: Layout principal con `DrawerLayout`, `Toolbar`, `NavigationView` y contenedor de fragmentos, encabezado del menú y layouts de cada `Fragment`.
-- `res/menu/`: Archivo XML con las opciones del menú lateral.
-- `Fragment` (mínimo 4): Cada fragmento cuenta con su propio diseño y contenido independiente.
-- `MainActivity`: Configura `Toolbar`, `DrawerLayout` y `NavigationView`, maneja los eventos del menú y ejecuta las transacciones de `Fragment`.
+| Componente / Sección | Recurso / Implementación | Comportamiento / Función |
+| :--- | :--- | :--- |
+| 🗂️ **Contenedor Principal** | `DrawerLayout` | Integra el menú lateral desplegable junto con el contenedor del contenido principal[cite: 2]. |
+| 📌 **Menú Lateral** | `NavigationView` + `res/menu/` | Presenta al menos cuatro opciones de navegación y un encabezado personalizado (`XML`) con identidad visual[cite: 2]. |
+| 🧭 **Barra Superior** | `Toolbar` | Muestra el título de la sección activa y permite abrir el panel lateral[cite: 2]. |
+| 🧩 **Secciones (Fragments)** | `FragmentManager` y `FragmentTransaction` | Reemplaza dinámicamente el contenido central según la opción seleccionada (mínimo cuatro `Fragment` diferenciados)[cite: 2]. |
+| 🔄 **Estado de Navegación** | `setNavigationItemSelectedListener` | Identifica la opción elegida, actualiza el título de la `Toolbar`, marca el ítem activo y cierra el menú automáticamente[cite: 2]. |
 
-## Capturas de Pantalla
+## 🛠️ Stack Tecnológico
 
-> Reemplaza o sube tus imágenes al repositorio (por ejemplo, en una carpeta `screenshots/`) y ajusta las rutas si usas otro nombre.
+* **Lenguaje de Programación:** Kotlin[cite: 2]
+* **Entorno de Desarrollo:** Android Studio[cite: 2]
+* **Interfaz y Navegación:** `DrawerLayout`, `NavigationView`, `Toolbar`, `Fragment` (`FragmentManager` / `FragmentTransaction`) y recursos XML (`res/layout/`, `res/menu/`)[cite: 2]
+* **Diseño Visual:** Componentes de Material Design y encabezado personalizado en XML[cite: 2]
 
-### Menú Lateral Desplegado
-![Menú lateral desplegado](screenshots/menu_lateral.png)
+## 🚀 Ejecución y Pruebas
 
-### Secciones (Fragments)
-| Sección 1 | Sección 2 |
-| :---: | :---: |
-| ![Sección 1](screenshots/fragment_1.png) | ![Sección 2](screenshots/fragment_2.png) |
-
-| Sección 3 | Sección 4 |
-| :---: | :---: |
-| ![Sección 3](screenshots/fragment_3.png) | ![Sección 4](screenshots/fragment_4.png) |
-
-## Ejecución y Pruebas
-
-1. Abrir el proyecto en **Android Studio**.
-2. Sincronizar Gradle y ejecutar la aplicación en un **emulador** o **dispositivo físico Android**.
-3. Verificar que al pulsar cada opción del menú lateral se cargue el `Fragment` correspondiente, se actualice el título de la `Toolbar` y se cierre el cajón de navegación.
+1. Abrir el proyecto en **Android Studio**[cite: 2].
+2. Esperar la sincronización de Gradle y ejecutar la aplicación en un **emulador** o **dispositivo físico Android**[cite: 2].
+3. Comprobar la apertura y cierre automático del menú lateral, el resaltado de la opción activa, la actualización del título en la `Toolbar` y la carga de cada uno de los `Fragment`[cite: 2].
